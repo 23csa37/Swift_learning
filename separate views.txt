@@ -1,0 +1,43 @@
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                NavigationLink("Java") {
+                    JavaView()
+                }
+
+                NavigationLink("Swift") {
+                    SwiftView()
+                }
+
+                NavigationLink("Python") {
+                    PythonView()
+                }
+            }
+            .navigationTitle("Courses")
+        }
+    }
+}
+
+struct JavaView: View {
+    var body: some View {
+        Text("Learn Java")
+            .navigationTitle("Java")
+    }
+}
+
+struct SwiftView: View {
+    var body: some View {
+        Text("Learn Swift")
+            .navigationTitle("Swift")
+    }
+}
+
+struct PythonView: View {
+    var body: some View {
+        Text("Learn Python")
+            .navigationTitle("Python")
+    }
+}
