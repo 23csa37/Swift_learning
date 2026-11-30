@@ -1,0 +1,56 @@
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                ForEach(["Java", "Swift", "Python", "C++"], id: \.self) { course in
+                    NavigationLink(course, destination: CourseView(name: course))
+                }
+            }
+            .navigationTitle("Courses")
+        }
+    }
+}
+
+struct CourseView: View {
+    var name: String
+
+    func getCode() -> String {
+        switch name {
+        case "Java":
+            return "class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello Java\");\n    }\n}"
+
+        case "Swift":
+            return "print(\"Hello Swift\")"
+
+        case "Python":
+            return "print(\"Hello Python\")"
+
+        case "C++":
+            return "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Hello C++\";\n    return 0;\n}"
+
+        default:
+            return "Code not available"
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Text(name)
+                    .font(.largeTitle)
+                    .bold()
+
+                Text(getCode())
+                    .font(.system(size: 16, design: .monospaced))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .background(Color.gray.opacity(0.2))
+                    .cornerRadius(10)
+            }
+            .padding()
+        }
+        .navigationTitle(name)
+    }
+}
