@@ -1,0 +1,21 @@
+import SwiftUI
+
+struct ContentView: View {
+    @State var course = "Java"
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Select Your Course")
+                .font(.title)
+
+            Picker("Course", selection: $course) {
+                Text("Java").tag("Java")
+                Text("Swift").tag("Swift")
+                Text("Python").tag("Python")
+            }
+
+            Text("Selected: \(course)")
+        }
+        .padding()
+    }
+}
