@@ -1,0 +1,28 @@
+import SwiftUI
+
+struct ContentView: View {
+    @State var wifi = false
+    @State var bluetooth = false
+    @State var darkMode = false
+    @State var message = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Mobile Settings")
+                .font(.largeTitle)
+
+            Toggle("Wi-Fi", isOn: $wifi)
+
+            Toggle("Bluetooth", isOn: $bluetooth)
+
+            Toggle("Dark Mode", isOn: $darkMode)
+
+            Button("Save Settings") {
+                message = "Settings Saved Successfully!"
+            }
+
+            Text(message)
+        }
+        .padding()
+    }
+}
