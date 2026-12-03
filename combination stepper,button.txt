@@ -1,0 +1,24 @@
+import SwiftUI
+struct ContentView: View {
+    @State var quantity = 1
+    @State var message = ""
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Shopping Cart")
+                .font(.largeTitle)
+            Text("Product: Apple")
+            Text("Price: ₹20")
+            Stepper("Quantity: \(quantity)", value: $quantity, in: 1...100)
+            Text("Total: ₹\(quantity * 20)")
+            Button("Place Order") {
+                if quantity > 0 {
+                    message = "Order Placed Successfully!"
+                } else {
+                    message = "Select Quantity"
+                }
+            }
+            Text(message)
+        }
+        .padding()
+    }
+}
