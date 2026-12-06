@@ -1,0 +1,35 @@
+import SwiftUI
+
+struct ContentView: View {
+    @State var name = ""
+    @State var email = ""
+    @State var department = ""
+    @State var year = ""
+    @State var message = ""
+
+    var body: some View {
+        Form {
+            Section("Personal Details") {
+                TextField("Enter your name", text: $name)
+                TextField("Enter your email", text: $email)
+            }
+
+            Section("Academic Details") {
+                TextField("Enter department", text: $department)
+                TextField("Enter year", text: $year)
+            }
+
+            Section {
+                Button("Register") {
+                    if name.isEmpty || email.isEmpty || department.isEmpty || year.isEmpty {
+                        message = "Please fill all details"
+                    } else {
+                        message = "Registration Successful!"
+                    }
+                }
+
+                Text(message)
+            }
+        }
+    }
+}
