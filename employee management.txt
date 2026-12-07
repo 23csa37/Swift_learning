@@ -1,0 +1,97 @@
+import SwiftUI
+struct Employee: Identifiable {
+    let id = UUID()
+    let name: String
+}
+struct ContentView: View {
+    @State private var employeeName = ""
+    @State private var searchName = "" 
+    @State private var employees: [Employee] = [
+        Employee(name: "Arun"),
+        Employee(name: "Priya"),
+        Employee(name: "Kavya")
+    ] 
+    @State private var addMessage = ""
+    @State private var searchMessage = ""
+    @State private var deleteMessage = "" 
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {           
+                Text("Employee Management")
+                    .font(.title)
+                    .bold()
+                Divider()
+                Text("Add Employee")
+                    .font(.headline)              
+                TextField("Enter Employee Name", text: $employeeName)
+                    .textFieldStyle(.roundedBorder)              
+                Button("Add Employee") {                   
+                    let trimmed = employeeName.trimmingCharacters(in: .whitespaces)
+                    if trimmed.isEmpty {
+                        addMessage = "Please enter a valid name"
+                    } else {
+                        employees.append(Employee(name: trimmed))
+                        addMessage = "\(trimmed) Added Successfully"
+                        employeeName = ""
+                    }
+                }
+                .buttonStyle(.borderedProminent)               
+                if !addMessage.isEmpty {
+                    Text(addMessage)
+                        .foregroundColor(.blue)
+                        .font(.subheadline)
+                }               
+                Divider()               
+                Text("Search Employee")
+                    .font(.headline)               
+                TextField("Enter Name to Search", text: $searchName)
+                    .textFieldStyle(.roundedBorder)               
+                Button("Search") {
+                    let trimmed = searchName.trimmingCharacters(in: .whitespaces)
+                    if trimmed.isEmpty {
+                        searchMessage = "Enter a name to search"
+                    } else if let found = employees.first(where: { $0.name.lowercased() == trimmed.lowercased() }) {
+                        searchMessage = "Employee Found: \(found.name)"
+                    } else {
+                        searchMessage = "Employee Not Found"
+                    }
+                }
+                .buttonStyle(.bordered)                
+                if !searchMessage.isEmpty {
+                    Text(searchMessage)
+                        .foregroundColor(.green)
+                        .font(.subheadline)
+                }                
+                Divider()               
+                Text("Employee List (\(employees.count))")
+                    .font(.headline)               
+                ForEach(employees) { employee in
+                    HStack {
+                        Text(employee.name)
+                        Spacer()
+                        Button("Delete") {
+                            employees.removeAll { $0.id == employee.id }
+                            deleteMessage = "\(employee.name) Deleted Successfully"
+                        }
+                        .foregroundColor(.red)
+                    }
+                    .padding(.vertical, 4)
+                }               
+                if !deleteMessage.isEmpty {
+                    Text(deleteMessage)
+                        .foregroundColor(.red)
+                        .font(.subheadline)
+                }
+            }
+            .padding()
+        }
+    }
+}
+@main
+struct EmployeeApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
