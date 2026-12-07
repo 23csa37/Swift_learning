@@ -1,0 +1,65 @@
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State var name = ""
+    @State var searchText = ""
+
+    @State var students: [String] = []
+
+    @State var addMessage = ""
+    @State var searchMessage = ""
+
+    var body: some View {
+
+        VStack {
+
+            Text("Student Management")
+                .font(.title)
+
+            Text("Add Student")
+                .font(.headline)
+
+            TextField("Enter Student Name", text: $name)
+
+            Button("Add Student") {
+
+                if name.isEmpty {
+                    addMessage = "Enter Student Name"
+                } else {
+                    students.append(name)
+                    addMessage = "Student Added Successfully"
+                    name = ""
+                }
+            }
+
+            Text(addMessage)
+
+            Text("Search Student")
+                .font(.headline)
+
+            TextField("Enter Name to Search", text: $searchText)
+
+            Button("Search") {
+
+                if students.contains(searchText) {
+                    searchMessage = "Student Found: " + searchText
+                } else {
+                    searchMessage = "Student Not Found"
+                }
+            }
+
+            Text(searchMessage)
+                .font(.headline)
+
+            Text("All Students")
+                .font(.headline)
+
+            ForEach(students, id: \.self) { student in
+                Text(student)
+            }
+        }
+        .padding()
+    }
+}
