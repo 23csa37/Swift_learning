@@ -1,0 +1,51 @@
+import SwiftUI
+struct ContentView: View {
+    @State var selectedPage = "Profile"
+    var body: some View {
+        VStack(spacing: 15) {
+            Text("EMPLOYEE DETAILS")
+                .font(.title)
+            HStack(spacing: 15) {
+                Button("Profile") {
+                    selectedPage = "Profile"
+                }
+                Button("Details") {
+                    selectedPage = "Details"
+                }
+                Button("Contact") {
+                    selectedPage = "Contact"
+                }
+            }
+            if selectedPage == "Profile" {
+                Image(systemName: "person.circle.fill")
+                    .font(.system(size: 75))
+                    .foregroundColor(.gray)
+                Text("Gokulapriya")
+                    .font(.title)
+                Text("Employee ID: 101")
+                Text("Software Developer")
+            }
+            else if selectedPage == "Details" {
+                Text("Employee Details")
+                    .font(.title)
+                Text("Department: Computer Science")
+                Text("Experience: Fresher")
+                Text("Location: Coimbatore")
+                Text("Status: Active")
+            }
+            else if selectedPage == "Contact" {
+                Text("Contact Information")
+                    .font(.title)
+                Text("Email:gokulapriya280@gmail.com")
+                Text("Phone: 9786977290")
+                Text("Office: Coimbatore")
+            }
+            Spacer()
+            Text("Employee Info")
+                .font(.caption)
+        }
+        .padding()
+        .frame(width: 330, height: 500)
+        .background(Color.orange)
+    }
+}
