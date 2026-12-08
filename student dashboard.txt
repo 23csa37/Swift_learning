@@ -1,0 +1,65 @@
+import SwiftUI
+struct ContentView: View {
+    @State var page = "Dashboard"
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("STUDENT PORTAL")
+                .font(.title)
+                .foregroundColor(.blue)
+            if page == "Dashboard" {
+                Image(systemName: "graduationcap.fill")
+                    .font(.system(size: 65))
+                    .foregroundColor(.blue)
+                Text("Welcome, Gokulapriya!")
+                    .font(.title)
+                Text("Department: CSE")
+                Text("Year: Final Year")
+                Text("Register No: 23CSA37")
+            } else if page == "Attendance" {
+                Image(systemName: "calendar")
+                    .font(.system(size: 55))
+                Text("Attendance Details")
+                    .font(.title)
+                Text("Total Classes: 100")
+                Text("Attended: 92")
+                Text("Attendance: 92%")
+            } else if page == "Marks" {
+                Image(systemName: "book.fill")
+                    .font(.system(size: 55))
+                Text("Academic Results")
+                    .font(.title)
+                Text("Java: 90")
+                Text("Swift: 85")
+                Text("Database: 95")
+            } else if page == "Fees" {
+                Image(systemName: "indianrupeesign.circle.fill")
+                    .font(.system(size: 55))
+                Text("Fee Details")
+                    .font(.title)
+                Text("Total Fees: Rs. 50,000")
+                Text("Paid: Rs. 40,000")
+                Text("Balance: Rs. 10,000")
+            }
+            Spacer()
+            HStack(spacing: 10) {
+                Button("Home") {
+                    page = "Dashboard"
+                }
+                Button("Attendance") {
+                    page = "Attendance"
+                }
+            }
+            HStack(spacing: 30) {
+                Button("Marks") {
+                    page = "Marks"
+                }
+                Button("Fees") {
+                    page = "Fees"
+                }
+            }
+        }
+        .padding()
+        .frame(width: 340, height: 520)
+        .background(Color.yellow)
+    }
+}
