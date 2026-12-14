@@ -1,0 +1,28 @@
+import SwiftUI
+struct ContentView: View {
+    @State var subjects = ["Java", "Swift", "Python"]
+    @State var newSubject = ""
+    var body: some View {
+        VStack(spacing: 10) {
+            Text("Subject Manager")
+                .font(.title)
+            TextField("Enter Subject", text: $newSubject)
+            Button("Add Subject") {
+                if newSubject != "" {
+                    subjects.append(newSubject)
+                    newSubject = ""
+                }
+            }
+            Text("Available Subjects")
+                .font(.headline)
+            ForEach(subjects, id: \.self) { subject in
+                Text(subject)
+                    .padding()
+                    .frame(maxWidth: 250)
+                    .background(Color.pink)
+            }
+            Text("Total Subjects: \(subjects.count)")
+        }
+        .padding()
+    }
+}
