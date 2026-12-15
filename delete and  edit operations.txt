@@ -1,0 +1,47 @@
+import SwiftUI
+struct ContentView: View {
+    @State var tasks = ["Learn Swift", "Practice Java", "Complete Project"]
+    @State var taskName = ""
+    @State var editIndex = -1
+    var body: some View {
+        VStack(spacing: 15) {
+            Text("Task Manager")
+                .font(.title)
+            TextField("Enter task", text: $taskName)
+            Button(editIndex == -1 ? "Add Task" : "Update Task") {
+                if taskName != "" {
+                    if editIndex == -1 {
+                        tasks.append(taskName)
+                    } else {
+                        tasks[editIndex] = taskName
+                        editIndex = -1
+                    }
+                   taskName = ""
+                }
+            }
+            Text("My Tasks")
+                .font(.headline)
+            ForEach(0..<tasks.count, id: \.self) { index in
+                HStack {
+                    Text(tasks[index])
+                    Spacer()
+                    Button("Edit") {
+                        taskName = tasks[index]
+                        editIndex = index
+                    }
+
+                    Button("Delete") {
+                        tasks.remove(at: index)
+                        editIndex = -1
+                        taskName = ""
+                    }
+                }
+                .padding()
+                .background(Color.yellow)
+            }
+            Text("Total Tasks: \(tasks.count)")
+                .font(.headline)
+        }
+        .padding()
+    }
+}
