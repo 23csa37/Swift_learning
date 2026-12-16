@@ -1,0 +1,38 @@
+import SwiftUI
+struct ContentView: View {
+    @State var pizzaCount = 0
+    @State var burgerCount = 0
+    @State var sandwichCount = 0
+    var body: some View {
+        VStack(spacing: 15) {
+            Text("FOOD BILLING APP")
+                .font(.title)
+            Text("Pizza - Rs.150")
+            Text("Quantity: \(pizzaCount)")
+            Button("Add Pizza") {
+                pizzaCount = pizzaCount + 1
+            }
+            Text("Burger - Rs.100")
+            Text("Quantity: \(burgerCount)")
+            Button("Add Burger") {
+                burgerCount = burgerCount + 1
+            }
+            Text("Sandwich - Rs.80")
+            Text("Quantity: \(sandwichCount)")
+            Button("Add Sandwich") {
+                sandwichCount = sandwichCount + 1
+            }
+            Text("Total Bill")
+                .font(.title)
+            Text("Rs. \(pizzaCount * 150 + burgerCount * 100 + sandwichCount * 80)")
+                .font(.largeTitle)
+                .foregroundColor(.blue)
+            Button("Clear Cart") {
+                pizzaCount = 0
+                burgerCount = 0
+                sandwichCount = 0
+            }
+        }
+        .padding()
+    }
+}
