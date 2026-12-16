@@ -1,0 +1,53 @@
+import SwiftUI
+struct ContentView: View {
+    @State var cartCount = 0
+    @State var message = ""
+    var body: some View {
+        VStack(spacing: 15) {
+            Text("FOOD ORDERING APP")
+                .font(.title)
+            Text("Cart Items: \(cartCount)")
+                .font(.headline)
+            FoodCard(foodName: "Pizza", price: "Rs. 150")
+            Button("Add Pizza") {
+                cartCount = cartCount + 1
+                message = "Pizza added to cart"
+            }
+            FoodCard(foodName: "Burger", price: "Rs. 100")
+            Button("Add Burger") {
+                cartCount = cartCount + 1
+                message = "Burger added to cart"
+            }
+            FoodCard(foodName: "Sandwich", price: "Rs. 80")
+            Button("Add Sandwich") {
+                cartCount = cartCount + 1
+                message = "Sandwich added to cart"
+            }
+            Text(message)
+                .foregroundColor(.blue)
+            Button("Clear Cart") {
+                cartCount = 0
+                message = "Cart cleared"
+            }
+        }
+        .padding()
+    }
+}
+struct FoodCard: View {
+    var foodName: String
+    var price: String
+    var body: some View {
+        VStack(spacing: 8) {
+            Image(systemName: "fork.knife")
+                .font(.system(size: 30))
+                .foregroundColor(.orange)
+            Text(foodName)
+                .font(.title)
+            Text(price)
+        }
+        .padding()
+        .frame(width: 250)
+        .background(Color.yellow)
+        .cornerRadius(12)
+    }
+}
